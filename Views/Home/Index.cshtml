@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome to BookstoreApp</h1>
+    <p class="lead">Your online bookstore built with ASP.NET Core MVC</p>
+
+    <div class="mt-4">
+        <a asp-controller="Books" asp-action="Index" class="btn btn-primary btn-lg">
+            📚 Browse Books
+        </a>
+    </div>
+
+    <div class="mt-4">
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <p>Hello, <strong>@User.Identity.Name</strong>!</p>
+            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-danger">Logout</button>
+            </form>
+        }
+        else
+        {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary">Login</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-success">Register</a>
+        }
+    </div>
+</div>
